@@ -1,0 +1,57 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AgeRangeChecker 
+{
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            CheckAge();
+            Console.ReadLine();
+        }
+
+        private static void CheckAge()
+        {
+            /*Alternative version with multiple ranges (commented out):
+                Console.WriteLine("How old are you ?");
+            int age = Convert.ToInt32(Console.ReadLine());
+            if(age>20 && age<=59)
+            {
+                Console.WriteLine("Are you working ?");
+                string working = Console.ReadLine();
+                if(working=="y" || working=="n")
+                {
+                    Console.WriteLine("Thanks!");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Thank you!");
+            }*/
+
+            // Simplified version using OR operator
+            Console.WriteLine("How old are you ?");
+            int age = Convert.ToInt32(Console.ReadLine());
+
+            // If age is under 20 OR over 50
+            if(age<20 || age>50)
+            {
+                Console.WriteLine("Thank you!");
+            }
+            else
+            {
+                Console.WriteLine("Are you working ?");
+                Console.ReadLine();
+                Console.WriteLine("Thanks!");
+            }
+        }
+    }
+
+}
